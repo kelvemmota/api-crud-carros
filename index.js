@@ -19,6 +19,22 @@ let carros = [
 let proximoId = 4;
 
 
+app.get('/carros', (req, res) => {
+  res.status(200).json(carros);
+});
+
+
+app.get('/carros/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const carro = carros.find(c => c.id === id);
+
+  if (!carro) {
+    return res.status(404).json({ erro: 'Carro não encontrado' });
+  }
+
+  res.status(200).json(carro);
+});
+
 app.listen(PORTA, () => {
   console.log('Servidor rodando em http://localhost:' + PORTA);
 });
